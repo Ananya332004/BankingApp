@@ -8,7 +8,7 @@ const { OpenAI } = require('openai');
 
 // ─── Hugging Face AI Client ────────────────────────────────────────────────
 const hfClient = new OpenAI({
-    baseURL: 'https://router.huggingface.co/v1',
+    baseURL: 'https://api-inference.huggingface.co/v1',
     apiKey: process.env.HF_TOKEN || '',
 });
 
@@ -356,10 +356,11 @@ Rules:
         ];
 
         const stream = await hfClient.chat.completions.create({
-            model: 'Qwen/Qwen3.5-397B-A17B',
+            model: 'Qwen/Qwen2.5-72B-Instruct',
             messages: chatMessages,
             temperature: 0.5,
             top_p: 0.7,
+            max_tokens: 512,
             stream: true,
         });
 
