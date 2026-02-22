@@ -1,0 +1,7 @@
+node_modules/
+banking.db
+banking.db-shm
+banking.db-wal
+.env
+*.log
+.DS_Store
